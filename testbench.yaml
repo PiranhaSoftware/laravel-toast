@@ -1,0 +1,22 @@
+providers:
+  - Livewire\LivewireServiceProvider
+  - Piranha\Toast\Providers\PiranhaToastServiceProvider
+env:
+  - APP_KEY=base64:YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE=
+  - SESSION_DRIVER=file
+  - CACHE_STORE=file
+  - QUEUE_CONNECTION=sync
+
+workbench:
+  start: /
+  install: false
+  health: false
+  discovers:
+    web: true
+    config: true
+    commands: false
+    components: false
+    factories: false
+    views: true
+  build: []
+  assets: []

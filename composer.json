@@ -1,0 +1,99 @@
+{
+  "name": "piranha-software/laravel-toast",
+  "description": "PiranhaToast - Tasty toast notifications for Laravel.",
+  "license": "MIT",
+  "keywords": [
+    "PiranhaSoftware",
+    "toaster",
+    "toast",
+    "livewire",
+    "laravel"
+  ],
+  "authors": [
+    {
+      "name": "George Palmer",
+      "email": "george@piranha.email",
+      "role": "Developer"
+    }
+  ],
+  "homepage": "https://toast.piranha.software",
+  "require": {
+    "php": "^8.5",
+    "illuminate/support": "^12.0|^13.0",
+    "spatie/laravel-package-tools": "^1.19.0"
+  },
+  "require-dev": {
+    "blade-ui-kit/blade-icons": "^1.11",
+    "carthage-software/mago": "^1.44.0",
+    "livewire/flux": "^2.22",
+    "livewire/livewire": "^4.4.0",
+    "orchestra/testbench": "^11.0",
+    "pestphp/pest": "^4.0",
+    "pestphp/pest-plugin-laravel": "^4.0",
+    "phpstan/extension-installer": "^1.4",
+    "phpstan/phpstan-deprecation-rules": "^2.0",
+    "phpstan/phpstan-phpunit": "^2.0"
+  },
+  "suggest": {
+    "blade-ui-kit/blade-icons": "Lets toast icons be the names of blade-icons icons.",
+    "livewire/livewire": "Needed to send toasts from Livewire components with the DispatchesToasts trait."
+  },
+  "autoload": {
+    "psr-4": {
+      "Piranha\\Toast\\": "src"
+    },
+    "files": [
+      "src/helpers.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Piranha\\Toast\\Tests\\": "tests",
+      "Workbench\\App\\": "workbench/app"
+    }
+  },
+  "scripts": {
+    "post-autoload-dump": [
+      "@clear",
+      "@prepare",
+      "@php ./vendor/bin/testbench package:discover --ansi"
+    ],
+    "clear": "@php vendor/bin/testbench package:purge-skeleton --ansi",
+    "prepare": "@php vendor/bin/testbench package:discover --ansi",
+    "build": "@php vendor/bin/testbench workbench:build --ansi",
+    "serve": [
+      "@build",
+      "@php vendor/bin/testbench serve"
+    ],
+    "fmt": "mago fmt",
+    "analyze": "mago analyze",
+    "lint:fix": "mago lint --fix --format-after-fix",
+    "lint": "mago lint",
+    "test": [
+      "@php vendor/bin/pest"
+    ],
+    "qa": [
+      "composer fmt",
+      "composer analyze",
+      "composer test",
+      "composer lint:fix",
+      "composer lint",
+      "npm run fmt"
+    ]
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "phpstan/extension-installer": true,
+      "pestphp/pest-plugin": true
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Piranha\\Toast\\Providers\\PiranhaToastServiceProvider"
+      ]
+    }
+  },
+  "minimum-stability": "stable"
+}
